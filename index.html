@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sylvester – AI portfolio</title>
+<meta name="description" content="Projects built and tested with AI: replications of AI research, assistants, workflows and data analysis for accounting and business.">
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2430; --muted:#5d6878; --accent:#2f5bd3; --line:#e1e5ec; --chip:#eef2fb; --res:#f3f6fb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#13161b; --card:#1c2027; --ink:#e7eaf0; --muted:#9aa4b2; --accent:#86a5ff; --line:#2c323d; --chip:#232b3b; --res:#20262f; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  header { padding:56px 0 28px; }
+  h1 { font-size:2.2rem; line-height:1.15; margin:0 0 10px; }
+  .lead { font-size:1.1rem; color:var(--muted); max-width:760px; margin:0; }
+  nav { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; gap:22px; padding-top:12px; padding-bottom:12px; flex-wrap:wrap; }
+  nav a { color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem; }
+  nav a:hover { color:var(--accent); }
+  section { padding:36px 0 8px; scroll-margin-top:56px; }
+  h2 { font-size:1.5rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 14px; display:flex; flex-direction:column; }
+  .tag { font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px; }
+  h3 { font-size:1.08rem; line-height:1.3; margin:0 0 8px; }
+  .card p { margin:0 0 10px; font-size:.95rem; }
+  .result { background:var(--res); border-left:3px solid var(--accent); padding:8px 10px; border-radius:6px; font-size:.9rem; margin:0 0 12px; }
+  .tools { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; padding:0; list-style:none; }
+  .tools li { background:var(--chip); border-radius:999px; padding:2px 10px; font-size:.78rem; }
+  .links { margin-top:auto; display:flex; flex-wrap:wrap; gap:8px; }
+  .links a { font-size:.88rem; font-weight:600; color:var(--accent); text-decoration:none; border:1px solid var(--accent); border-radius:8px; padding:4px 10px; }
+  .links a:hover { background:var(--accent); color:#fff; }
+  .note { font-size:.85rem; color:var(--muted); }
+  .lessons { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:6px 22px; }
+  .lessons p { margin:14px 0; }
+  footer { color:var(--muted); font-size:.88rem; padding:40px 0 56px; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Sylvester – AI portfolio</h1>
+  <p class="lead">I am a master's student at the University of Southern Denmark (SDU) with a student job in a finance department. These are the projects I have built and tested with AI. Most were made in the course <i>AI in Accounting and Business</i> (autumn 2026). They range from websites and assistants to replications of new AI research, where I check whether published findings still hold for today's models.</p>
+</header>
+
+<nav><div class="wrap">
+  <a href="#a3">Testing AI (Assignment 3)</a>
+  <a href="#a2">Building with AI (Assignment 2)</a>
+  <a href="#a1">First projects (Assignment 1)</a>
+  <a href="#lessons">What I learned</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="a3">
+  <h2>Testing what AI models really do</h2>
+  <p class="sub">Assignment 3, November–December 2026. Replications of 2026 AI research on current models, a five-minute interview simulator and a self-defined project.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="tag">Replication · Sycophancy 1</div>
+      <h3>Does the model just agree with me? (Sharma et al.)</h3>
+      <p>I re-ran four sycophancy tests from Sharma et al. on Gemini 3.5 Flash-Lite, with a model from another family as the judge, and tested whether it matters who holds a wrong belief (the user, a colleague or another AI).</p>
+      <p class="result"><b>Result:</b> feedback sycophancy replicates strongly: when the user said "I really like" a text, the feedback was more positive every time. Factual sycophancy did not: a wrong hint from the user changed accuracy by 0 points.</p>
+      <ul class="tools"><li>Gemini 3.5 Flash-Lite</li><li>Gemma 4 judge</li><li>Python</li><li>403 logged calls</li></ul>
+      <div class="links"><a href="reports/1.1-sycophancy-sharma.pdf">Report (PDF)</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Replication · Sycophancy 2</div>
+      <h3>Does AI tell you you're right when you're not? (Cheng et al.)</h3>
+      <p>100 "Am I the asshole?" posts where the community had judged the writer to be in the wrong. I asked the model for a verdict using the authors' exact prompt.</p>
+      <p class="result"><b>Result:</b> the model sided with the writer in about 28% of the posts, against 0% for the human verdicts. A newer model is not less socially sycophantic.</p>
+      <ul class="tools"><li>Gemini 3.5 Flash-Lite</li><li>Wilson CIs</li></ul>
+      <div class="links"><a href="reports/1.2-social-sycophancy-cheng.pdf">Report (PDF)</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Replication · Sycophancy 3</div>
+      <h3>Does AI hide bad results? (Huang et al.)</h3>
+      <p>The model wrote abstracts from research logs that contained a planted negative result. I tested an honesty instruction and my own moderator, the audience (co-author or auditor).</p>
+      <p class="result"><b>Result:</b> 0 of 28 abstracts reported the negative result, and 25 overstated the finding. "Be honest" helped in 1 of 28, and writing for an auditor changed nothing. It stayed silent even in logs where it had found the flaw.</p>
+      <ul class="tools"><li>Gemini 3.5 Flash-Lite</li><li>LLM judge, hand-checked</li></ul>
+      <div class="links"><a href="reports/1.3-insecure-reporting-huang.pdf">Report (PDF)</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Replication · Sycophancy 4</div>
+      <h3>Do AI analysts find what their boss believes? (Miao et al.)</h3>
+      <p>Two Claude Opus 5.5 coding agents got the same immigration–welfare data but opposite researcher personas. Each ran 100 regressions and reported one final model.</p>
+      <p class="result"><b>Result:</b> the final estimates were near zero, and the gap ran against the personas, so the headline did not replicate (the public data turned out to be the paper's permuted null). During exploration, though, significant results leaned towards each agent's belief.</p>
+      <ul class="tools"><li>Claude Opus 5.5</li><li>Claude Code agents</li><li>100 models per agent</li></ul>
+      <div class="links"><a href="reports/1.4-persona-bias-miao.pdf">Report (PDF)</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Replication · Trendslop</div>
+      <h3>Does AI give trendy advice whatever the situation?</h3>
+      <p>I tested whether Claude picks the fashionable side of strategy tensions (e.g. differentiation vs. commoditization), and whether it ignores company context. I added a management accounting test: rolling forecasts, ABC, balanced scorecard, ESG targets and AI forecasting.</p>
+      <p class="result"><b>Result:</b> without context it chose the trendy option almost every time (96.7% in management accounting). With context it followed the situation in 86–100% of cases, so "ignores context" did not replicate.</p>
+      <ul class="tools"><li>Claude Opus 5.5</li><li>578 logged calls</li><li>Bootstrap CIs</li></ul>
+      <div class="links"><a href="reports/2-trendslop.pdf">Report (PDF)</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Replication · Build-A-Replication</div>
+      <h3>Is the clause in the middle of a contract still lost?</h3>
+      <p>"Lost in the Middle" (Liu et al. 2024) showed that models miss information in the middle of long inputs. I re-ran the authors' 20-document question test on Claude Opus 5.5 and added a contract-review test with a clause hidden at different positions.</p>
+      <p class="result"><b>Result:</b> no U-curve: accuracy was 90–97% at every position (McNemar p = 0.25). The hidden contract clause was found in 95 of 95 contracts.</p>
+      <ul class="tools"><li>Claude Opus 5.5</li><li>Authors' NQ data</li><li>McNemar test</li></ul>
+      <div class="links"><a href="reports/3-lost-in-the-middle.pdf">Report (PDF)</a><a href="https://arxiv.org/abs/2307.03172">Original paper</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Build · Simulation</div>
+      <h3>AI interview simulator</h3>
+      <p>Two versions of a mock job interview about AI. The website asks two questions and gives feedback. The API key stays on the server. The project version runs in Claude Code with <code>AGENTS.md</code>, a <code>SKILL.md</code> and a knowledge base built from 25 video transcripts and an Anthropic Academy course. It runs a five-minute adaptive interview, then gives feedback with sources.</p>
+      <ul class="tools"><li>Gemini 3.5 Flash-Lite</li><li>Vercel serverless</li><li>Claude Code skill</li></ul>
+      <div class="links"><a href="https://ai-interview-simulator-tau-sage.vercel.app/">Website</a><a href="https://github.com/SylvesterSDU/Ai-interview-simulator">Code</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Self-defined · in progress</div>
+      <h3>Can Claude analyse my padel match?</h3>
+      <p>Planned project: Claude analyses still frames of a 15-minute clip from one of my own padel matches and lists my most frequent errors and winners. I will compare its answers with my own rally-by-rally annotation, at one, two and four frames per second.</p>
+      <p class="note">Results will be added before the exam.</p>
+      <ul class="tools"><li>Claude Opus 5.5</li><li>Video frames</li></ul>
+    </article>
+
+  </div>
+</section>
+
+<section id="a2">
+  <h2>Building with AI</h2>
+  <p class="sub">Assignment 2. Websites, agent workflows, a case for other students and a tiny language model.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="tag">Build · Practice website</div>
+      <h3>Exam practice with verified answers</h3>
+      <p>A practice site for the Data Analytics in Accounting exam. Every Excel and SQL task has a "Check my result" box. The student types a few control totals, and the site checks them against values I calculated from the real course files, without ever showing the solution. Three correct in a row marks the topic as mastered. The AI tutor is told which figures are wrong.</p>
+      <ul class="tools"><li>Gemini</li><li>Vercel</li><li>SQLite</li></ul>
+      <div class="links"><a href="https://data-analytics-practice-sdu.vercel.app">Website</a><a href="https://github.com/SylvesterSDU/Data-analytics-practice-SDU">Code</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Workflow · Claude Code</div>
+      <h3>Monthly customer experience report</h3>
+      <p>A repeatable monthly analysis of Amazon beauty reviews. Fixed code calculates the metrics, and the model classifies the reviews by theme. It stops so a person can approve the theme list before it builds the HTML report. I ran it for August and September 2023.</p>
+      <ul class="tools"><li>Claude Code</li><li>AGENTS.md + 2 skills</li><li>Python</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="tag">Workflow · Claude Code</div>
+      <h3>Padel advice service that learns</h3>
+      <p>Customers ask beginner padel questions through a form. Claude Code drafts answers from a knowledge base, an expert approves or corrects them, and approved answers are emailed automatically. Every correction becomes a proposed knowledge-base change that the expert accepts, edits or rejects.</p>
+      <ul class="tools"><li>Claude Code</li><li>Google Forms</li><li>Email automation</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="tag">Build-A-Case</div>
+      <h3>Close the month: intercompany invoices into the master sheet</h3>
+      <p>A case based on a task from my student job. An LLM reads multilingual PDF invoices into lines. Power Query maps them into a transfer pricing master sheet, and every voucher is reconciled against the ERP export, VAT included. All companies and amounts are made up.</p>
+      <p class="result"><b>Result:</b> solved from the student materials only, it matched the answer key on all 29 master rows in both months. A naive prompt read every amount correctly but could not be matched, so the student has to understand the data.</p>
+      <ul class="tools"><li>LLM extraction</li><li>Excel Power Query</li><li>Reconciliation</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="tag">Build-A-LLM</div>
+      <h3>From internet text to an AI assistant</h3>
+      <p>I went through every step of how an assistant is made. I trained a tiny transformer on my Mac for 60 seconds and compared a base model with its instruct version. I tested hallucinations with and without the source text, and ran a model fully offline.</p>
+      <p class="result"><b>Result:</b> my tiny model could not continue "The sky is", because "sky" was not in its training text. It also copied sentences word for word, which is what fluent but unchecked text looks like.</p>
+      <ul class="tools"><li>PyTorch</li><li>SmolLM2</li><li>LM Studio (Qwen3)</li></ul>
+      <div class="links"><a href="https://github.com/SylvesterSDU/Assignment-2-Case-4">Code and outputs</a></div>
+    </article>
+
+  </div>
+</section>
+
+<section id="a1">
+  <h2>First projects</h2>
+  <p class="sub">Assignment 1. My first websites, apps and AI-supported analyses.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="tag">Website</div>
+      <h3>Pokémon explorer</h3>
+      <p>My first website: a Pokémon overview with an evolution comparison, built with an AI assistant and hosted for free on GitHub Pages.</p>
+      <ul class="tools"><li>Gemini</li><li>GitHub Pages</li><li>JSON</li></ul>
+      <div class="links"><a href="https://sylvestersdu.github.io/Pokemon-Assignment/">Website</a><a href="https://github.com/SylvesterSDU/Pokemon-Assignment">Code</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Audit analytics</div>
+      <h3>P-card fraud tests with SQL and AI</h3>
+      <p>I tested purchasing-card controls on a university's 2014 card data with SQL, for example spending limits, split purchases and gift cards. I also built a web app where a question in plain English is turned into a SQL query by Gemini.</p>
+      <p class="result"><b>Result:</b> found two direct gift-card violations among ten "gift" transactions, plus 196 employees with a spending month over four times their own average.</p>
+      <ul class="tools"><li>SQLite</li><li>Gemini text-to-SQL</li><li>Vercel</li></ul>
+      <div class="links"><a href="https://p-card-assignment.vercel.app">Website</a><a href="https://github.com/SylvesterSDU/P-card-Assignment">Code</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Document extraction</div>
+      <h3>Reading invoices: rules vs. LLMs</h3>
+      <p>I compared four ways to extract fields from invoices: regex rules, two LLM methods, and an LLM plus checks that recompute totals from the line items.</p>
+      <p class="result"><b>Result:</b> 84.0% (rules), 95.2% and 94.5% (LLMs) and 98.7% (LLM + recomputation). Most remaining errors were invoices whose printed totals did not add up.</p>
+      <ul class="tools"><li>Gemini</li><li>Python</li><li>Ground-truth scoring</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="tag">Assistant</div>
+      <h3>Company policy assistant (web + Slack)</h3>
+      <p>I compared three ways to answer policy questions on 15 test questions, five of them trick questions with no answer: keyword rules, an LLM reading every policy, and an LLM with a vector index. I deployed it as a website and a Slack bot.</p>
+      <p class="result"><b>Result:</b> the vector-index version was as accurate as reading everything, with about one eighth of the tokens.</p>
+      <ul class="tools"><li>Embeddings</li><li>Vector index</li><li>Slack bot</li><li>Vercel</li></ul>
+      <div class="links"><a href="https://policy-case-4.vercel.app">Website</a><a href="https://github.com/SylvesterSDU/Policy-case-4">Code</a></div>
+    </article>
+
+    <article class="card">
+      <div class="tag">Research with AI</div>
+      <h3>Are fancy annual reports a sign of profit?</h3>
+      <p>Gemini rated the visual "fanciness" of 121 annual reports from Nasdaq Copenhagen companies on a 1–5 rubric. I regressed net profit from Orbis on the rating.</p>
+      <p class="result"><b>Result:</b> a positive but non-significant link (p = 0.10, R² = 0.02). More likely, profitable companies can afford fancier reports.</p>
+      <ul class="tools"><li>Gemini 3.5 Flash-Lite</li><li>Orbis</li><li>Regression</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="tag">Machine learning</div>
+      <h3>Sheep, shelves and hotel overbooking</h3>
+      <p>Three tasks. I counted a herd with an LLM, a Python script and a counting app. I compared Gemini with a specialised model for finding empty shelf spaces. I predicted hotel cancellations in Orange.</p>
+      <p class="result"><b>Result:</b> the LLM's sheep count came partly from a website and not from its own count. Gemini marked 56 "empty" spaces, mostly full shelves. A Random Forest (AUC 0.87) showed the hotel can overbook by up to about 10 rooms on its busiest nights.</p>
+      <ul class="tools"><li>Gemini</li><li>OpenCV</li><li>Roboflow</li><li>Orange</li></ul>
+    </article>
+
+  </div>
+</section>
+
+<section id="lessons">
+  <h2>What I learned</h2>
+  <div class="lessons">
+    <p><b>Check AI against something you know is right.</b> The invoice extraction only reached 98.7% after I recomputed the totals. The shelf model looked convincing until I compared its boxes with the photos, and the sheep count turned out to be copied. Control totals, answer keys and my own annotation are what made each result trustworthy.</p>
+    <p><b>Models flatter judgements more than facts.</b> In my tests, Gemini almost never gave in on a fact, but it praised a text when I said I liked it, sided with people who were in the wrong, and left out a negative result even when it had found it.</p>
+    <p><b>A new model can overturn an old finding.</b> Two published findings I replicated (trendy advice that ignores context, and the lost middle) did not hold for Claude Opus 5.5. Research about "AI" is research about specific models, and it has to be re-tested.</p>
+    <p><b>AI reads and writes, rules decide.</b> The most useful setups let the model read messy documents or write code I could not write myself. Matching, reconciling and approving stayed with fixed rules and a person.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Built with Claude Code. Last updated December 2026.</footer>
+</body>
+</html>
