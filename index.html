@@ -6,10 +6,7 @@
 <title>Sylvester – AI portfolio</title>
 <meta name="description" content="Projects built and tested with AI: replications of AI research, assistants, workflows and data analysis for accounting and business.">
 <style>
-  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2430; --muted:#5d6878; --accent:#2f5bd3; --line:#e1e5ec; --chip:#eef2fb; --res:#f3f6fb; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#13161b; --card:#1c2027; --ink:#e7eaf0; --muted:#9aa4b2; --accent:#86a5ff; --line:#2c323d; --chip:#232b3b; --res:#20262f; }
-  }
+  :root { color-scheme:light; --bg:#f6f7f9; --card:#fff; --ink:#1d2430; --muted:#5d6878; --accent:#2f5bd3; --line:#e1e5ec; --chip:#eef2fb; --res:#f3f6fb; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -51,6 +48,7 @@
   <a href="#a3">Testing AI (Assignment 3)</a>
   <a href="#a2">Building with AI (Assignment 2)</a>
   <a href="#a1">First projects (Assignment 1)</a>
+  <a href="#own">My own projects</a>
   <a href="#lessons">What I learned</a>
 </div></nav>
 
@@ -234,6 +232,23 @@
       <p>Three tasks. I counted a herd with an LLM, a Python script and a counting app. I compared Gemini with a specialised model for finding empty shelf spaces. I predicted hotel cancellations in Orange.</p>
       <p class="result"><b>Result:</b> the LLM's sheep count came partly from a website and not from its own count. Gemini marked 56 "empty" spaces, mostly full shelves. A Random Forest (AUC 0.87) showed the hotel can overbook by up to about 10 rooms on its busiest nights.</p>
       <ul class="tools"><li>Gemini</li><li>OpenCV</li><li>Roboflow</li><li>Orange</li></ul>
+    </article>
+
+  </div>
+</section>
+
+<section id="own">
+  <h2>My own projects</h2>
+  <p class="sub">Outside the course. Things I have built with AI for myself and my family.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="tag">Personal · Trip planner</div>
+      <h3>A trip to Barcelona that my father can put together himself</h3>
+      <p>I researched flights, apartments and sights for a family trip for five, and turned it into one page instead of a long message. My father chooses between two flights, five apartments and the extras, and sets his own food budget. The price per person at the bottom and the day-by-day plan follow his choices.</p>
+      <p class="result"><b>Result:</b> he can see what the whole trip costs and tell me what he thinks. The page warns him if the cheap flight could miss the football match, and one button copies his choices so he can send them to me.</p>
+      <ul class="tools"><li>Claude</li><li>Interactive web page</li><li>Live price calculation</li></ul>
+      <div class="links"><a href="https://claude.ai/artifact/KnTCzKmG5TBVMJUwrLVNQt">Trip planner (in Danish)</a></div>
     </article>
 
   </div>
