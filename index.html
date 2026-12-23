@@ -124,9 +124,10 @@
     <article class="card">
       <div class="tag">Self-defined · in progress</div>
       <h3>How good is AI at analysing a single stock?</h3>
-      <p>Planned project: Claude reads a company's annual report and its share-price chart and fills in a fixed scorecard (growth, profitability, debt and solidity, valuation and price trend) before giving buy, hold or sell with its reasons. I test whether it reads the numbers and the chart correctly, gives the same answer when asked again, and changes its view when the user says they love the stock. It is a test of the AI, not investment advice.</p>
-      <p class="note">Results will be added before the exam.</p>
-      <ul class="tools"><li>Claude Opus 5.5</li><li>Annual reports</li><li>Price charts</li></ul>
+      <p>I built a tool where I type a ticker and Claude reads the company's reports, the price chart and the news. One call argues for buying and one for selling, and the model weighs them and ends with buy, hold or sell. The ratios are calculated by code, so I can see where an error comes from. The tool can also present an analysis as a five-minute TV segment. It is a test of the AI, not investment advice.</p>
+      <p class="result"><b>Results so far:</b> it reads well: 295 of 296 figures matched the official SEC filings of 12 companies. Asked six times, it gave five established companies the same recommendation every time, but was split three against three on the drone company Ondas. Right figures can still lead to a wrong conclusion: an early version called NVIDIA's normal inventory level a bad sign.</p>
+      <p class="note">Too early to say whether the recommendations are right. The score is updated before the exam.</p>
+      <ul class="tools"><li>Claude Opus 5.5</li><li>Python</li><li>15 companies</li><li>SEC filings</li></ul>
     </article>
 
   </div>
